@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USMDO Biology Master Review Guide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f2f2f2;
+      --surface: #ffffff;
+      --border: #d4d4d4;
+      --border-light: #e8e8e8;
+      --text-primary: #1a1a1a;
+      --text-secondary: #4a4a4a;
+      --text-muted: #767676;
+      --accent: #3a5a8a;
+      --accent-light: #eef2f8;
+      --accent-mid: #c5d3e8;
+      --heading-bg: #2c3e50;
+      --heading-sub: #3d5166;
+      --mem-bg: #f7f3e9;
+      --mem-border: #c9b87a;
+      --mem-text: #5a4a1a;
+      --key-bg: #f0f4ef;
+      --key-border: #8aaa80;
+      --sidebar-w: 260px;
+      --font: 'Georgia', 'Times New Roman', serif;
+      --font-sans: 'Arial', 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--heading-bg);
+      color: #dce3ea;
+      overflow-y: auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #sidebar-header {
+      padding: 20px 16px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    #sidebar-header h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #a8b8cc;
+      margin-bottom: 4px;
+    }
+
+    #sidebar-header p {
+      font-size: 12px;
+      color: #7a90a6;
+    }
+
+    #search-box {
+      margin: 12px 12px 4px;
+      position: relative;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 7px 10px 7px 28px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 4px;
+      color: #dce3ea;
+      font-size: 12px;
+      outline: none;
+    }
+
+    #search-input::placeholder { color: #6a7e94; }
+    #search-input:focus { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.12); }
+
+    #search-icon {
+      position: absolute;
+      left: 8px; top: 50%;
+      transform: translateY(-50%);
+      color: #6a7e94;
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    nav { flex: 1; padding: 6px 0 20px; }
+
+    nav a {
+      display: block;
+      padding: 7px 16px;
+      font-size: 12px;
+      color: #b0c0d0;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,0.07);
+      border-left-color: #7a9fc8;
+      color: #e8eef4;
+    }
+
+    nav .nav-num {
+      display: inline-block;
+      width: 18px;
+      font-size: 10px;
+      color: #5a7090;
+      margin-right: 4px;
+    }
+
+    /* ── MAIN CONTENT ─────────────────────────────── */
+    #main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px 36px 60px;
+      max-width: 900px;
+    }
+
+    /* ── PAGE HEADER ──────────────────────────────── */
+    #page-header {
+      background: var(--heading-bg);
+      color: #e8eef4;
+      padding: 28px 32px;
+      border-radius: 6px;
+      margin-bottom: 28px;
+    }
+
+    #page-header .tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #7a9fc8;
+      margin-bottom: 6px;
+    }
+
+    #page-header h1 {
+      font-family: var(--font);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    #page-header p {
+      font-size: 13px;
+      color: #8aa0b8;
+    }
+
+    #page-header .stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    #page-header .stat {
+      text-align: center;
+    }
+
+    #page-header .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: #c5d3e8;
+      display: block;
+    }
+
+    #page-header .stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #5a7090;
+    }
+
+    /* ── SECTION ──────────────────────────────────── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: var(--heading-bg);
+      color: #e8eef4;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .section-header:hover { background: #344a5e; }
+
+    .section-num {
+      background: rgba(255,255,255,0.12);
+      color: #a8c0d8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      flex: 1;
+    }
+
+    .toggle-arrow {
+      font-size: 11px;
+      color: #6a8aa8;
+      transition: transform 0.2s;
+    }
+
+    .section.collapsed .toggle-arrow { transform: rotate(-90deg); }
+    .section.collapsed .section-body { display: none; }
+
+    .section-body { padding: 20px; }
+
+    /* ── TOPIC BLOCKS ─────────────────────────────── */
+    .topic {
+      margin-bottom: 22px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topic:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .topic-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--accent-mid);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) { .topic-grid { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 6px; }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .field-value {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .field-value ul {
+      margin: 3px 0 0 16px;
+    }
+
+    .field-value li { margin-bottom: 2px; }
+
+    /* ── MEMORY BOX ───────────────────────────────── */
+    .mem {
+      background: var(--mem-bg);
+      border: 1px solid var(--mem-border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--mem-text);
+    }
+
+    .mem::before {
+      content: "⬛ MEMORY: ";
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      color: #8a7030;
+    }
+
+    /* ── KEY POINT ────────────────────────────────── */
+    .keypoint {
+      background: var(--key-bg);
+      border-left: 3px solid var(--key-border);
+      padding: 7px 12px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #2a4a2a;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .keypoint::before {
+      content: "KEY: ";
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+    }
+
+    /* ── BADGE PILLS ──────────────────────────────── */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .badge-neutral { background: #eef0f2; border-color: #bbc2c9; color: #3a4a5a; }
+    .badge-blue    { background: #eef2f8; border-color: #a8bcd4; color: #2a4a7a; }
+    .badge-green   { background: #eef4ec; border-color: #a0c098; color: #2a5a20; }
+    .badge-amber   { background: #f8f3e8; border-color: #c8a860; color: #6a4a10; }
+    .badge-red     { background: #f8eeee; border-color: #c89090; color: #6a2020; }
+
+    /* ── TRAP BOX ─────────────────────────────────── */
+    .trap {
+      display: inline-grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+
+    .trap-cell { text-align: center; }
+    .trap-letter {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+      display: block;
+    }
+    .trap-word {
+      font-size: 10px;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* ── 3D TABLE ─────────────────────────────────── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .data-table th {
+      background: #e8edf3;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .data-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .data-table tr:nth-child(even) td { background: #fafafa; }
+    .data-table tr:hover td { background: var(--accent-light); }
+
+    /* ── QUICK ANSWER TABLE ───────────────────────── */
+    #section-12 .qa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .qa-table th {
+      background: var(--heading-bg);
+      color: #c5d3e8;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px 14px;
+      border: 1px solid #3d5166;
+      text-align: left;
+    }
+
+    .qa-table td {
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .qa-table td:first-child { color: var(--text-secondary); }
+    .qa-table td:last-child { font-weight: 600; color: var(--accent); }
+    .qa-table tr:nth-child(even) td { background: #fafafa; }
+    .qa-table tr:hover td { background: var(--accent-light); }
+
+    /* ── HIGHLIGHT SEARCH ─────────────────────────── */
+    mark { background: #fff3a0; border-radius: 2px; padding: 0 1px; }
+
+    /* ── PRINT ────────────────────────────────────── */
+    @media print {
+      #sidebar { display: none; }
+      #main { margin-left: 0; padding: 12px; }
+      .section.collapsed .section-body { display: block !important; }
+      .section-header { cursor: default; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <h2>USMDO Review</h2>
+    <p>Biology Master Guide</p>
+  </div>
+  <div id="search-box">
+    <span id="search-icon">&#128269;</span>
+    <input id="search-input" type="text" placeholder="Search topics…" oninput="doSearch(this.value)" />
+  </div>
+  <nav>
+    <a href="#section-1"><span class="nav-num">01</span>Vitamins &amp; Minerals</a>
+    <a href="#section-2"><span class="nav-num">02</span>Digestive System</a>
+    <a href="#section-3"><span class="nav-num">03</span>Nervous System</a>
+    <a href="#section-4"><span class="nav-num">04</span>Cell Organelles</a>
+    <a href="#section-5"><span class="nav-num">05</span>Lipids &amp; Metabolism</a>
+    <a href="#section-6"><span class="nav-num">06</span>Ribozymes &amp; RNA</a>
+    <a href="#section-7"><span class="nav-num">07</span>Amino Acids &amp; Proteins</a>
+    <a href="#section-8"><span class="nav-num">08</span>Enzymes &amp; Modifications</a>
+    <a href="#section-9"><span class="nav-num">09</span>Protein Separation</a>
+    <a href="#section-10"><span class="nav-num">10</span>Chromosomes &amp; DNA</a>
+    <a href="#section-11"><span class="nav-num">11</span>DNA Replication &amp; Repair</a>
+    <a href="#section-12"><span class="nav-num">12</span>Quick Answer Key</a>
+  </nav>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════════ -->
+<div id="main">
+
+  <div id="page-header">
+    <div class="tag">USMDO &nbsp;·&nbsp; Biology Review Series</div>
+    <h1>Master Review Guide</h1>
+    <p>Comprehensive summary covering vitamins, organ systems, cell biology, molecular biology, and biochemistry.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Sections</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Topics</span></div>
+      <div class="stat"><span class="stat-num">35+</span><span class="stat-label">Memory Keys</span></div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────────────
+       SECTION 1 — VITAMINS AND MINERALS
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">01</span>
+      <span class="section-title">Vitamins and Minerals</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <!-- Fat vs Water soluble overview -->
+      <div class="topic">
+        <div class="topic-title">Solubility Overview</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field-label">Fat-Soluble</div>
+            <div class="field-value">
+              <div class="badge-row">
+                <span class="badge badge-amber">A</span>
+                <span class="badge badge-amber">D</span>
+                <span class="badge badge-amber">E</span>
+                <span class="badge badge-amber">K</span>
+              </div>
+              <div style="margin-top:6px; font-size:12px; color:var(--text-secondary)">Stored in fat/liver &nbsp;·&nbsp; Toxicity more likely</div>
+            </div>
+          </div>
+          <div>
+            <div class="field-label">Water-Soluble</div>
+            <div class="field-value">
+              <div class="badge-row">
+                <span class="badge badge-blue">B1</span>
+                <span class="badge badge-blue">B2</span>
+                <span class="badge badge-blue">B3</span>
+                <span class="badge badge-blue">B5</span>
+                <span class="badge badge-blue">B6</span>
+                <span class="badge badge-blue">B7</span>
+                <span class="badge badge-blue">B9</span>
+                <span class="badge badge-blue">B12</span>
+                <span class="badge badge-blue">C</span>
+              </div>
+              <div style="margin-top:6px; font-size:12px; color:var(--text-secondary)">Not stored &nbsp;·&nbsp; Deficiency faster</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vitamin table -->
+      <div class="topic">
+        <div class="topic-title">Vitamin Reference Table</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vitamin</th>
+              <th>Function</th>
+              <th>Deficiency Disease</th>
+              <th>Key Symptoms</th>
+              <th>Memory Hook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A</strong></td>
+              <td>Vision, skin, immune</td>
+              <td>Night blindness, xerophthalmia</td>
+              <td>Poor vision in dark, dry eyes, blindness</td>
+              <td>A = eye Acuity</td>
+            </tr>
+            <tr>
+              <td><strong>B1 / Thiamine</strong></td>
+              <td>Energy metabolism (TPP)</td>
+              <td>Beriberi, Wernicke-Korsakoff</td>
+              <td>Weakness, neuropathy, heart problems, confusion, memory loss</td>
+              <td>B1 = Beriberi</td>
+            </tr>
+            <tr>
+              <td><strong>B2 / Riboflavin</strong></td>
+              <td>FAD/FMN cofactor</td>
+              <td>Ariboflavinosis</td>
+              <td>Cracked lips, glossitis, mouth inflammation</td>
+              <td>B2 = 2 lips crack</td>
+            </tr>
+            <tr>
+              <td><strong>B3 / Niacin</strong></td>
+              <td>NAD+/NADP+ precursor</td>
+              <td>Pellagra</td>
+              <td><strong>3 D's:</strong> Dermatitis, Diarrhea, Dementia</td>
+              <td>B3 = 3 D's (+ Death = 4th)</td>
+            </tr>
+            <tr>
+              <td><strong>B5 / Pantothenic acid</strong></td>
+              <td>CoA synthesis</td>
+              <td>Rare</td>
+              <td>Fatigue, irritability, numbness, burning feet</td>
+              <td>B5 = Burning feet</td>
+            </tr>
+            <tr>
+              <td><strong>B6 / Pyridoxine</strong></td>
+              <td>Amino acid metabolism</td>
+              <td>Neurologic disorder, anemia</td>
+              <td>Neuropathy, seizures, confusion, anemia</td>
+              <td>B6 = Brain + Blood</td>
+            </tr>
+            <tr>
+              <td><strong>B7 / Biotin</strong></td>
+              <td>Carboxylation reactions</td>
+              <td>Dermatitis, alopecia</td>
+              <td>Hair loss, skin rash, neurologic symptoms</td>
+              <td>B7 = Beauty (hair/skin)</td>
+            </tr>
+            <tr>
+              <td><strong>B9 / Folate</strong></td>
+              <td>One-carbon transfer, DNA synthesis</td>
+              <td>Megaloblastic anemia, neural tube defects</td>
+              <td>Fatigue, large RBCs, fetal defects — <em>no nerve damage</em></td>
+              <td>B9 = Baby neural tube</td>
+            </tr>
+            <tr>
+              <td><strong>B12 / Cobalamin</strong></td>
+              <td>Myelin synthesis, folate metabolism</td>
+              <td>Pernicious anemia, megaloblastic anemia</td>
+              <td>Fatigue, memory problems, neuropathy, loss of vibration sense — <em>anemia + nerve</em></td>
+              <td>B12 = Blood + Brain</td>
+            </tr>
+            <tr>
+              <td><strong>C</strong></td>
+              <td>Collagen synthesis, antioxidant</td>
+              <td>Scurvy</td>
+              <td>Bleeding gums, poor wound healing, bruising</td>
+              <td>C = Collagen</td>
+            </tr>
+            <tr>
+              <td><strong>D</strong></td>
+              <td>Calcium absorption, bone mineralization</td>
+              <td>Rickets (child), Osteomalacia (adult)</td>
+              <td>Soft/bent bones, weak bones</td>
+              <td>D = Deposits calcium in bones</td>
+            </tr>
+            <tr>
+              <td><strong>E</strong></td>
+              <td>Antioxidant (protects cell membranes)</td>
+              <td>Neurologic problems, hemolytic anemia</td>
+              <td>Ataxia, muscle weakness, nerve damage</td>
+              <td>E = Erythrocytes + Neurons</td>
+            </tr>
+            <tr>
+              <td><strong>K</strong></td>
+              <td>Clotting factors (II, VII, IX, X)</td>
+              <td>Bleeding disorder</td>
+              <td>Easy bruising, bleeding</td>
+              <td>K = Koagulation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Minerals -->
+      <div class="topic">
+        <div class="topic-title">Essential Minerals</div>
+        <table class="data-table">
+          <thead><tr><th>Mineral</th><th>Deficiency</th><th>Key Symptoms</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Iron</strong></td><td>Iron-deficiency anemia</td><td>Fatigue, weakness, pale skin, shortness of breath</td></tr>
+            <tr><td><strong>Iodine</strong></td><td>Goiter, hypothyroidism</td><td>Swollen neck, low energy, cold intolerance, mental disability in children</td></tr>
+            <tr><td><strong>Calcium</strong></td><td>Weak bones, tooth decay</td><td>Weak bones, muscle spasms, tooth decay</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- B9 vs B12 key distinction -->
+      <div class="keypoint">B9 (Folate) = megaloblastic anemia WITHOUT nerve damage &nbsp;|&nbsp; B12 = megaloblastic anemia WITH nerve damage (subacute combined degeneration)</div>
+
+    </div><!-- /section-body -->
+  </div><!-- /section-1 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 2 — DIGESTIVE SYSTEM DISEASES
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">02</span>
+      <span class="section-title">Digestive System Diseases</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">GERD</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Full Name</div><div class="field-value">Gastroesophageal Reflux Disease</div></div>
+            <div class="field"><div class="field-label">Mechanism</div><div class="field-value">Weak lower esophageal sphincter → acid flows backward</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value"><ul><li>Heartburn, sour taste</li><li>Chest discomfort, cough</li><li>Worse after meals / lying down</li></ul></div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Complication</div><div class="field-value">Barrett's esophagus</div></div>
+          </div>
+        </div>
+        <div class="mem">GERD = acid goes up</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Peptic / Gastric Ulcers</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Causes</div><div class="field-value">H. pylori &nbsp;·&nbsp; NSAIDs (aspirin, ibuprofen)</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Burning upper abdominal pain, nausea, bloating</div></div>
+            <div class="field"><div class="field-label">Complications</div><div class="field-value">Bleeding, black stool (melena), perforation</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Three Locations</div><div class="field-value"><ul><li><strong>Gastric</strong> — stomach</li><li><strong>Duodenal</strong> — first part of small intestine</li><li><strong>Esophageal</strong> — esophagus</li></ul></div></div>
+            <div class="field"><div class="field-label">Treatment</div><div class="field-value">Acid-reducing drugs; antibiotics if H. pylori</div></div>
+          </div>
+        </div>
+        <div class="mem">Ulcer = acid wins against mucus protection</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Lactose Intolerance</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Mechanism</div><div class="field-value">Lack of lactase enzyme → lactose undigested</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Bloating, gas, cramps, diarrhea after dairy</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Key Point</div><div class="field-value">Not the same as milk allergy</div></div>
+          </div>
+        </div>
+        <div class="mem">Lactose intolerance = lack of lactase</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Food Poisoning</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Causes</div><div class="field-value">Bacteria, viruses, parasites, toxins in contaminated food/water</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Vomiting, diarrhea, cramps, fever, dehydration</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Clue</div><div class="field-value">Fast vomiting soon after eating → preformed toxin (not infection)</div></div>
+            <div class="field"><div class="field-label">Treatment</div><div class="field-value">Fluids and electrolytes</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Appendicitis</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Pain Pattern</div><div class="field-value">Starts periumbilical → migrates to RLQ (McBurney's point)</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Abdominal pain, fever, nausea, vomiting, loss of appetite</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Complication</div><div class="field-value">Rupture → peritonitis</div></div>
+          </div>
+        </div>
+        <div class="mem">Appendicitis = periumbilical pain migrates to RLQ</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Hepatitis A, B, C</div>
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Transmission</th><th>Chronicity</th><th>Vaccine</th><th>Notable</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>Fecal-oral, contaminated food/water</td><td>Usually acute</td><td>Yes</td><td>Self-limiting</td></tr>
+            <tr><td><strong>B</strong></td><td>Blood, sex, birth</td><td>Can be chronic</td><td>Yes</td><td>Cirrhosis + liver cancer risk</td></tr>
+            <tr><td><strong>C</strong></td><td>Blood, needles</td><td>Often chronic</td><td>No</td><td>Treatable with antivirals</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px">
+          <div class="field-label">General Hepatitis Symptoms</div>
+          <div class="badge-row" style="margin-top:4px">
+            <span class="badge badge-neutral">Fatigue</span>
+            <span class="badge badge-neutral">Nausea</span>
+            <span class="badge badge-neutral">Abdominal pain</span>
+            <span class="badge badge-neutral">Dark urine</span>
+            <span class="badge badge-neutral">Pale stool</span>
+            <span class="badge badge-amber">Jaundice</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Gallstones / Cholecystitis</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Gallstones</div><div class="field-value">Hardened deposits in gallbladder</div></div>
+            <div class="field"><div class="field-label">Cholecystitis</div><div class="field-value">Inflammation from stone blocking cystic duct</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">RUQ pain (especially after fatty meals), nausea, vomiting, fever</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Murphy's Sign</div><div class="field-value">Pain when pressing under right ribs during inhalation</div></div>
+          </div>
+        </div>
+        <div class="mem">Fatty meal triggers gallbladder pain</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Liver Cirrhosis</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Core Idea</div><div class="field-value">Chronic liver scarring</div></div>
+            <div class="field"><div class="field-label">Causes</div><div class="field-value">Chronic hepatitis B/C, alcohol, fatty liver disease, autoimmune</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Jaundice, ascites, easy bruising, swollen legs, confusion</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Complications</div><div class="field-value"><ul><li>Portal hypertension</li><li>Esophageal varices</li><li>Hepatic encephalopathy</li><li>Liver cancer</li></ul></div></div>
+          </div>
+        </div>
+        <div class="mem">Scarred liver cannot filter, clot, or process nutrients properly</div>
+      </div>
+
+    </div>
+  </div><!-- /section-2 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 3 — NERVOUS SYSTEM DISEASES
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">03</span>
+      <span class="section-title">Nervous System Diseases</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Epilepsy</div>
+        <div class="field"><div class="field-label">Core Idea</div><div class="field-value">Recurrent unprovoked seizures from abnormal electrical activity in brain. Not all seizures involve full-body shaking.</div></div>
+        <div class="mem">Epilepsy = electrical storm in neurons</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Parkinson's Disease</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Mechanism</div><div class="field-value">Loss of dopamine-producing neurons in <strong>substantia nigra</strong></div></div>
+            <div class="field"><div class="field-label">Pathology</div><div class="field-value">Lewy bodies containing alpha-synuclein</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">TRAP Mnemonic — Symptoms</div><div class="field-value">
+              <div class="trap">
+                <div class="trap-cell"><span class="trap-letter">T</span><span class="trap-word">resting Tremor</span></div>
+                <div class="trap-cell"><span class="trap-letter">R</span><span class="trap-word">igidity</span></div>
+                <div class="trap-cell"><span class="trap-letter">A</span><span class="trap-word">kinesia / Bradykinesia</span></div>
+                <div class="trap-cell"><span class="trap-letter">P</span><span class="trap-word">ostural instability</span></div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="mem">Dopamine down = movement slows</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Alzheimer's Disease</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Early Symptom</div><div class="field-value">Short-term memory loss</div></div>
+            <div class="field"><div class="field-label">Brain Region Affected</div><div class="field-value">Hippocampus (first)</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Pathology</div><div class="field-value"><ul><li><strong>Amyloid plaques</strong> = beta-amyloid</li><li><strong>Neurofibrillary tangles</strong> = tau protein</li></ul></div></div>
+          </div>
+        </div>
+        <div class="mem">Alzheimer's = amyloid + tau = memory loss</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Multiple Sclerosis (MS)</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Mechanism</div><div class="field-value">Autoimmune destruction of <strong>myelin sheath</strong> in CNS (brain + spinal cord)</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Vision problems, numbness, tingling, weakness, balance problems, fatigue</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Key Feature</div><div class="field-value">Symptoms worsen with heat (Uhthoff's phenomenon)</div></div>
+          </div>
+        </div>
+        <div class="mem">MS = Myelin Stripped</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Creutzfeldt-Jakob Disease (CJD)</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Mechanism</div><div class="field-value">Prion disease — misfolded proteins cause chain-reaction misfolding</div></div>
+            <div class="field"><div class="field-label">Key Feature</div><div class="field-value">Rapidly progressive dementia</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Rapid dementia, personality changes, myoclonus, ataxia</div></div>
+          </div>
+        </div>
+        <div class="mem">CJD = prion disease = fast dementia</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Meningitis</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Definition</div><div class="field-value">Inflammation of meninges (protective membranes around brain/spinal cord)</div></div>
+            <div class="field"><div class="field-label">Symptoms</div><div class="field-value">Fever, headache, stiff neck, photophobia, confusion</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Key Point</div><div class="field-value">Bacterial meningitis is medical emergency</div></div>
+          </div>
+        </div>
+        <div class="mem">Meningitis = meninges inflamed</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Concussion</div>
+        <div class="field"><div class="field-label">Core Idea</div><div class="field-value">Mild traumatic brain injury — can occur without loss of consciousness</div></div>
+        <div class="field" style="margin-top:6px"><div class="field-label">Symptoms</div><div class="field-value">Headache, dizziness, confusion, nausea, memory problems, light/noise sensitivity</div></div>
+        <div class="mem">Concussion = brain shaken</div>
+      </div>
+
+    </div>
+  </div><!-- /section-3 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 4 — CELL ORGANELLES AND BIOLOGY
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">04</span>
+      <span class="section-title">Cell Organelles and Cell Biology</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Nuclear Envelope</div>
+        <div class="field"><div class="field-label">Structure</div><div class="field-value">2 membranes: inner nuclear membrane + outer nuclear membrane. Space between = <strong>perinuclear space</strong>.</div></div>
+        <div class="keypoint">Nuclear envelope = 2 membranes (common exam question)</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Rough ER — Protein Destinations</div>
+        <div class="field"><div class="field-label">Possible Destinations</div><div class="field-value">
+          <div class="badge-row">
+            <span class="badge badge-green">Lysosome</span>
+            <span class="badge badge-green">Cell membrane</span>
+            <span class="badge badge-green">Secretion (outside cell)</span>
+            <span class="badge badge-red">NOT nucleus ✗</span>
+          </div>
+        </div></div>
+        <div class="keypoint">Nuclear proteins are usually made by free ribosomes and imported through nuclear pores — not from rough ER.</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Autophagy</div>
+        <div class="field"><div class="field-label">Pathway</div><div class="field-value">Damaged organelle → autophagosome → fuses with <strong>lysosome</strong> → digestion/recycling</div></div>
+        <div class="mem">Lysosome = digestion / recycling / autophagy</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Peroxisome</div>
+        <div class="field"><div class="field-label">Functions</div><div class="field-value"><ul><li>Detoxification</li><li>Breaks down <strong>hydrogen peroxide</strong> via catalase</li><li>Breaks down very-long-chain fatty acids (beta-oxidation start)</li></ul></div></div>
+        <div class="mem">Peroxisome = detox + H₂O₂</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Cytoskeleton</div>
+        <table class="data-table">
+          <thead><tr><th>Component</th><th>Function</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Actin filaments / Microfilaments</strong></td><td>Cell shape, movement, muscle contraction</td><td>Myosin walks on actin</td></tr>
+            <tr><td><strong>Intermediate filaments</strong></td><td>Strength and support</td><td>Vimentin is an example</td></tr>
+            <tr><td><strong>Microtubules</strong></td><td>Transport, spindle fibers, cilia/flagella</td><td>Kinesin &amp; dynein walk on microtubules</td></tr>
+          </tbody>
+        </table>
+        <div class="keypoint">Myosin is NOT one of the three cytoskeleton filament categories — it is a motor protein that moves along actin.</div>
+        <div style="margin-top:10px">
+          <div class="field-label">Motor Proteins</div>
+          <table class="data-table" style="margin-top:4px">
+            <thead><tr><th>Protein</th><th>Track</th></tr></thead>
+            <tbody>
+              <tr><td>Myosin</td><td>Actin filaments</td></tr>
+              <tr><td>Kinesin</td><td>Microtubules (anterograde)</td></tr>
+              <tr><td>Dynein</td><td>Microtubules (retrograde)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Nucleolus</div>
+        <div class="field"><div class="field-label">Function</div><div class="field-value">Ribosome factory — rRNA is made here and combined with proteins to form ribosomal subunits</div></div>
+        <div class="mem">Nucleolus = rRNA factory</div>
+      </div>
+
+    </div>
+  </div><!-- /section-4 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 5 — LIPIDS, METABOLISM, AND ENERGY
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">05</span>
+      <span class="section-title">Lipids, Metabolism, and Energy</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Lipid Basics</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Fatty Acid</div><div class="field-value">Not a true monomer (lipids are not true polymers). Fatty acids are building blocks of lipids.</div></div>
+            <div class="field"><div class="field-label">Triglyceride Structure</div><div class="field-value">1 glycerol + 3 fatty acids</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Beta-Oxidation</div><div class="field-value">Fatty acid breakdown; primarily in <strong>mitochondria</strong>. Very-long-chain fatty acids start in <strong>peroxisome</strong>.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">NAD+/NADH Ratio</div>
+        <table class="data-table">
+          <thead><tr><th>State</th><th>Ratio</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Catabolism / Respiration</strong></td><td>High NAD<sup>+</sup>/NADH</td><td>Allows glycolysis and Krebs cycle to continue</td></tr>
+            <tr><td><strong>Anabolism</strong></td><td>High NADPH/NADP<sup>+</sup></td><td>Drives biosynthetic reactions</td></tr>
+          </tbody>
+        </table>
+        <div class="keypoint">NAD<sup>+</sup> accepts electrons → becomes NADH. High NAD<sup>+</sup> = oxidized state = catabolic.</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Fatty Acid Synthesis</div>
+        <div class="field"><div class="field-label">Mechanism</div><div class="field-value">Adds 2-carbon units repeatedly</div></div>
+        <div class="field" style="margin-top:4px"><div class="field-label">Key Molecules</div><div class="field-value">
+          <ul>
+            <li><strong>Acetyl-CoA</strong> — starting source</li>
+            <li><strong>Malonyl-CoA</strong> — direct 2-carbon extender</li>
+          </ul>
+          <div class="keypoint" style="margin-top:6px">If exam asks for 2-carbon source: answer is <strong>acetyl-CoA</strong></div>
+        </div></div>
+      </div>
+
+    </div>
+  </div><!-- /section-5 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 6 — RIBOZYMES AND RNA
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">06</span>
+      <span class="section-title">Ribozymes and RNA-Related Concepts</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Ribozyme Classification</div>
+        <table class="data-table">
+          <thead><tr><th>Molecule</th><th>Is a Ribozyme?</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ribosome</strong></td><td><span class="badge badge-green">Yes</span></td><td>rRNA catalyzes peptide bond formation</td></tr>
+            <tr><td><strong>Spliceosome</strong></td><td><span class="badge badge-green">Yes</span></td><td>snRNAs help catalyze splicing</td></tr>
+            <tr><td><strong>Telomerase</strong></td><td><span class="badge badge-green">Yes</span></td><td>RNA-protein complex; RNA provides template; TERT (protein) does polymerization</td></tr>
+            <tr><td><strong>Reverse transcriptase</strong></td><td><span class="badge badge-red">No</span></td><td>It is a protein enzyme — uses RNA template but the enzyme itself is not RNA</td></tr>
+          </tbody>
+        </table>
+        <div class="field" style="margin-top:10px">
+          <div class="field-label">Reverse Transcriptase Function</div>
+          <div class="field-value">RNA → DNA (used by retroviruses)</div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section-6 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 7 — AMINO ACIDS AND PROTEIN STRUCTURE
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">07</span>
+      <span class="section-title">Amino Acids and Protein Structure</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Amino Acid Properties (Key Examples)</div>
+        <table class="data-table">
+          <thead><tr><th>Amino Acid</th><th>Property</th><th>Reason / Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Serine</strong></td><td><span class="badge badge-blue">Hydrophilic / Polar</span></td><td>Has –OH group</td></tr>
+            <tr><td><strong>Leucine</strong></td><td><span class="badge badge-amber">Hydrophobic / Nonpolar</span></td><td>Aliphatic side chain</td></tr>
+            <tr><td><strong>Proline</strong></td><td><span class="badge badge-amber">Hydrophobic / Nonpolar</span></td><td>Cyclic — creates kinks in helix</td></tr>
+            <tr><td><strong>Cysteine</strong></td><td><span class="badge badge-blue">Polar-ish</span></td><td>–SH group; forms disulfide bonds</td></tr>
+            <tr><td><strong>Phenylalanine</strong></td><td><span class="badge badge-amber">Hydrophobic</span></td><td>Aromatic ring — found in protein interior</td></tr>
+            <tr><td><strong>Arginine</strong></td><td><span class="badge badge-blue">Charged / Hydrophilic</span></td><td>Positive charge at physiological pH; exterior</td></tr>
+            <tr><td><strong>Histidine</strong></td><td><span class="badge badge-blue">Polar / Partly charged</span></td><td>pKa ~6 — charge depends on pH</td></tr>
+          </tbody>
+        </table>
+        <div class="keypoint">Hydrophobic amino acids cluster in protein interior; hydrophilic/charged face water on exterior.</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Protein Structure Levels</div>
+        <table class="data-table">
+          <thead><tr><th>Level</th><th>Stabilized By</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Secondary</strong> (α-helix, β-sheet)</td>
+              <td>H-bonds between <strong>backbone</strong> groups (C=O … H-N)</td>
+              <td>Not R groups — backbone only</td>
+            </tr>
+            <tr>
+              <td><strong>Tertiary</strong></td>
+              <td>R-group interactions: H-bonds, van der Waals, hydrophobic, ionic/salt bridges</td>
+              <td>Disulfide bonds (covalent) can also contribute — but covalent bonds are NOT weak forces</td>
+            </tr>
+            <tr>
+              <td><strong>Quaternary</strong></td>
+              <td>Same weak interactions as tertiary, between subunits</td>
+              <td>Requires &gt;1 polypeptide chain</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="keypoint">Covalent bonds (including disulfide bonds) are NOT weak forces. Weak forces = H-bonds, van der Waals, hydrophobic, ionic.</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Special Protein Structures</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Coiled-Coil</div><div class="field-value">Two or more α-helices wrap around each other. Found in α-keratin and myosin tail. <em>(Not collagen — collagen is triple helix.)</em></div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Globular Protein Example</div><div class="field-value"><span class="badge badge-green">Hemoglobin</span> — compact, rounded, soluble</div></div>
+            <div class="field"><div class="field-label">Fibrous Proteins</div><div class="field-value">Collagen, elastin, keratin — structural</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section-7 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 8 — ENZYMES AND PROTEIN MODIFICATION
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">08</span>
+      <span class="section-title">Enzymes and Protein Modification</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Common Enzyme Types</div>
+        <table class="data-table">
+          <thead><tr><th>Enzyme</th><th>Action</th><th>Memory Hook</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kinase</strong></td><td>Adds phosphate (phosphorylation)</td><td>Kinase kicks phosphate onto protein</td></tr>
+            <tr><td><strong>Phosphatase</strong></td><td>Removes phosphate</td><td>Phosphatase = phosphate erase</td></tr>
+            <tr><td><strong>Protease</strong></td><td>Cuts proteins</td><td></td></tr>
+            <tr><td><strong>Polymerase</strong></td><td>Builds DNA/RNA polymers</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Enzyme Kinetics (Km and Vmax)</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Km</div><div class="field-value">Substrate concentration to reach ½ Vmax</div></div>
+            <div class="field"><div class="field-label">Small Km</div><div class="field-value">High affinity (tight binding) — loves substrate</div></div>
+            <div class="field"><div class="field-label">Large Km</div><div class="field-value">Low affinity (weak binding)</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Vmax</div><div class="field-value">Maximum reaction rate when enzyme is saturated with substrate</div></div>
+          </div>
+        </div>
+        <div class="mem">Low Km = loves substrate (high affinity)</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Methotrexate</div>
+        <div class="field"><div class="field-label">Target</div><div class="field-value">Inhibits <strong>DHFR</strong> (dihydrofolate reductase)</div></div>
+        <div class="field" style="margin-top:4px"><div class="field-label">Mechanism</div><div class="field-value">Blocking DHFR → ↓ tetrahydrofolate (THF) → ↓ DNA nucleotide synthesis → DNA replication stops</div></div>
+        <div class="mem">Methotrexate = anti-folate = blocks DHFR</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Protein Post-Translational Modifications</div>
+        <table class="data-table">
+          <thead><tr><th>Modification</th><th>What is Added</th><th>Type</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Acetylation</strong></td><td>Acetyl group</td><td>Chemical group</td></tr>
+            <tr><td><strong>Phosphorylation</strong></td><td>Phosphate group</td><td>Chemical group</td></tr>
+            <tr><td><strong>Methylation</strong></td><td>Methyl group</td><td>Chemical group</td></tr>
+            <tr><td><strong>Ubiquitination</strong></td><td>Ubiquitin protein tag</td><td><span class="badge badge-red">Small protein — NOT a chemical group</span></td></tr>
+          </tbody>
+        </table>
+        <div class="keypoint">Ubiquitin is a small protein (76 aa), not a chemical group — it marks proteins for degradation by proteasome.</div>
+      </div>
+
+    </div>
+  </div><!-- /section-8 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 9 — PROTEIN SEPARATION TECHNIQUES
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">09</span>
+      <span class="section-title">Protein Separation Techniques</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Chromatography Methods</div>
+        <table class="data-table">
+          <thead><tr><th>Method</th><th>Separates By</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Affinity chromatography</strong></td><td>Specific binding (antibody–antigen, ligand–receptor)</td><td>Antibody on column binds target; others wash away; target eluted</td></tr>
+            <tr><td><strong>Gel-filtration (size-exclusion)</strong></td><td>Size</td><td>Larger proteins elute first</td></tr>
+            <tr><td><strong>Ion-exchange chromatography</strong></td><td>Charge</td><td></td></tr>
+            <tr><td><strong>Paper chromatography</strong></td><td>Solubility / polarity</td><td>Often for small molecules</td></tr>
+          </tbody>
+        </table>
+        <div class="mem">Affinity = specific attraction</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">SDS-PAGE</div>
+        <div class="field"><div class="field-label">Separates By</div><div class="field-value">Primarily <strong>size</strong> (smaller proteins travel farther through gel)</div></div>
+        <table class="data-table" style="margin-top:8px">
+          <thead><tr><th>Compound</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SDS</strong></td><td>Coats proteins with uniform negative charge</td></tr>
+            <tr><td><strong>Acrylamide</strong></td><td>Forms the gel matrix</td></tr>
+            <tr><td><strong>Beta-mercaptoethanol</strong></td><td>Breaks disulfide bonds</td></tr>
+            <tr><td><strong>Ions / Buffer</strong></td><td>Conduct electricity, maintain pH</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Isoelectric Focusing</div>
+        <div class="field"><div class="field-label">Separates By</div><div class="field-value">Isoelectric point (pI) — the pH where the protein has net charge = 0</div></div>
+        <div class="field" style="margin-top:4px"><div class="field-label">Mechanism</div><div class="field-value">Protein migrates in pH gradient and stops when pH = pI</div></div>
+      </div>
+
+    </div>
+  </div><!-- /section-9 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 10 — CHROMOSOMES, CHROMATIN, AND DNA
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">10</span>
+      <span class="section-title">Chromosomes, Chromatin, and DNA</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Karyotype</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Definition</div><div class="field-value">Visual display of all chromosomes arranged by size, shape, and banding pattern</div></div>
+            <div class="field"><div class="field-label">Human Count</div><div class="field-value">46 chromosomes = 23 pairs (22 autosomes + 1 sex pair)</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">Sex</div><div class="field-value">XX = female &nbsp;|&nbsp; XY = male</div></div>
+            <div class="field"><div class="field-label">Used To Detect</div><div class="field-value">Trisomy, monosomy, large deletions/duplications/translocations</div></div>
+          </div>
+        </div>
+        <div class="mem">Karyotype = chromosome family photo</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Chromosome Anatomy</div>
+        <table class="data-table">
+          <thead><tr><th>Structure</th><th>Location</th><th>Function</th><th>Memory</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Telomere</strong></td><td>End/tip of chromosome</td><td>Protects chromosome ends from degradation</td><td>Telomere = terminal cap</td></tr>
+            <tr><td><strong>Centromere</strong></td><td>Constricted middle region</td><td>Holds sister chromatids together; spindle fiber attachment</td><td>Centromere = chromosome waist</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Nucleosome Structure</div>
+        <div class="topic-grid">
+          <div>
+            <div class="field"><div class="field-label">Core Particle Histones</div><div class="field-value">H2A, H2B, H3, H4 — 2 copies each = <strong>histone octamer</strong>. DNA wraps around this core.</div></div>
+          </div>
+          <div>
+            <div class="field"><div class="field-label">H1 (Linker Histone)</div><div class="field-value"><span class="badge badge-red">NOT in nucleosome core</span> — H1 helps compact chromatin between nucleosomes</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">Chromatin States</div>
+        <table class="data-table">
+          <thead><tr><th>State</th><th>Packing</th><th>Gene Expression</th><th>Memory</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Euchromatin</strong></td><td>Loosely packed</td><td><span class="badge badge-green">Expressed / Active</span></td><td>eu = expressed / on</td></tr>
+            <tr><td><strong>Heterochromatin</strong></td><td>Highly compacted</td><td><span class="badge badge-neutral">Silent / Inactive</span></td><td>heterochromatin = hidden / off</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div><!-- /section-10 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 11 — DNA REPLICATION AND REPAIR
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-11">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">11</span>
+      <span class="section-title">DNA Replication and Repair</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-title">Replication Machinery</div>
+        <table class="data-table">
+          <thead><tr><th>Enzyme / Component</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Helicase</strong></td><td>Unzips/separates DNA strands at replication fork</td></tr>
+            <tr><td><strong>DNA Polymerase III</strong></td><td>Builds most new DNA in prokaryotes (5'→3' synthesis)</td></tr>
+            <tr><td><strong>DNA Polymerase I</strong></td><td>Removes RNA primers and replaces them with DNA (prokaryotes)</td></tr>
+            <tr><td><strong>DNA Ligase</strong></td><td>Joins Okazaki fragments; seals the sugar-phosphate backbone</td></tr>
+            <tr><td><strong>Topoisomerase</strong></td><td>Relieves overwinding/supercoiling ahead of replication fork</td></tr>
+            <tr><td><strong>Telomerase</strong></td><td>Extends telomeres using its own RNA template</td></tr>
+          </tbody>
+        </table>
+        <div class="mem">Ligase links fragments &nbsp;|&nbsp; Topoisomerase fixes twisting tension</div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">DNA Synthesis Direction</div>
+        <div class="field"><div class="field-label">Rule</div><div class="field-value">DNA polymerase adds nucleotides to the 3'-OH end → new DNA grows <strong>5' → 3'</strong></div></div>
+        <div class="field" style="margin-top:4px"><div class="field-label">Proofreading</div><div class="field-value">DNA polymerase uses <strong>3'→5' exonuclease</strong> activity to remove wrong nucleotide, then continues 5'→3'</div></div>
+        <div class="field" style="margin-top:4px"><div class="field-label">Okazaki Fragments</div><div class="field-value">Short DNA fragments on the lagging strand, joined by DNA ligase</div></div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">DNA Damage Types</div>
+        <table class="data-table">
+          <thead><tr><th>Damage</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Depurination</strong></td><td>Spontaneous loss of a purine base (adenine or guanine)</td></tr>
+            <tr><td><strong>Deamination</strong></td><td>Removal of amino group — e.g., cytosine → uracil</td></tr>
+            <tr><td><strong>Denaturation</strong></td><td>Separation/unfolding of DNA strands or proteins</td></tr>
+            <tr><td><strong>Decarboxylation</strong></td><td>Removal of carboxyl group as CO₂</td></tr>
+            <tr><td><strong>Thymine dimer</strong></td><td>UV-induced crosslink between adjacent thymines</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="topic">
+        <div class="topic-title">DNA Repair Mechanisms</div>
+        <table class="data-table">
+          <thead><tr><th>Repair Type</th><th>What It Fixes</th><th>Accuracy</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Homologous recombination</strong></td><td>Double-strand breaks</td><td><span class="badge badge-green">Accurate — uses sister chromatid as template</span></td></tr>
+            <tr><td><strong>Nonhomologous end joining (NHEJ)</strong></td><td>Double-strand breaks</td><td><span class="badge badge-red">Error-prone — no template</span></td></tr>
+            <tr><td><strong>Nucleotide excision repair (NER)</strong></td><td>Thymine dimers, bulky lesions from UV</td><td><span class="badge badge-green">Accurate</span></td></tr>
+            <tr><td><strong>Mismatch repair (MMR)</strong></td><td>Incorrect base pairing after replication</td><td><span class="badge badge-green">Accurate</span></td></tr>
+          </tbody>
+        </table>
+        <div class="mem">UV thymine dimers = nucleotide excision repair &nbsp;|&nbsp; Flawless DSB = homologous recombination</div>
+      </div>
+
+    </div>
+  </div><!-- /section-11 -->
+
+
+  <!-- ──────────────────────────────────────────
+       SECTION 12 — QUICK ANSWER KEY
+  ─────────────────────────────────────────── -->
+  <div class="section" id="section-12">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="section-num">12</span>
+      <span class="section-title">Quick Answer Key</span>
+      <span class="toggle-arrow">&#9660;</span>
+    </div>
+    <div class="section-body">
+      <table class="qa-table">
+        <thead>
+          <tr>
+            <th>Question / Clue</th>
+            <th>Answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nuclear envelope membranes</td><td>2 membranes</td></tr>
+          <tr><td>Rough ER destination NOT possible</td><td>Nucleus</td></tr>
+          <tr><td>Autophagy organelle</td><td>Lysosome</td></tr>
+          <tr><td>Detoxification with H₂O₂</td><td>Peroxisome</td></tr>
+          <tr><td>Not part of cytoskeleton</td><td>Myosin filaments</td></tr>
+          <tr><td>Vimentin type</td><td>Intermediate filament (not motor protein)</td></tr>
+          <tr><td>Fatty acid — true monomer?</td><td>Not a true monomer</td></tr>
+          <tr><td>High respiration ratio</td><td>NAD+/NADH</td></tr>
+          <tr><td>Two-carbon source for fatty acid synthesis</td><td>Acetyl-CoA</td></tr>
+          <tr><td>Beta-oxidation — if mitochondria not a choice</td><td>Peroxisome</td></tr>
+          <tr><td>Not a ribozyme</td><td>Reverse transcriptase</td></tr>
+          <tr><td>Hydrophilic amino acid (from choices)</td><td>Serine</td></tr>
+          <tr><td>Not a weak force in tertiary structure</td><td>Covalent bond</td></tr>
+          <tr><td>Protein interior side chain (from choices)</td><td>Phenylalanine</td></tr>
+          <tr><td>Secondary structure H-bonds between</td><td>Backbone amino/carboxyl groups (C=O … H-N)</td></tr>
+          <tr><td>Coiled-coil proteins</td><td>α-Keratin, myosin tail</td></tr>
+          <tr><td>Globular protein example</td><td>Hemoglobin</td></tr>
+          <tr><td>Adds phosphate</td><td>Kinase</td></tr>
+          <tr><td>Removes phosphate</td><td>Phosphatase</td></tr>
+          <tr><td>Tight substrate binding = ?</td><td>Small Km</td></tr>
+          <tr><td>Methotrexate target</td><td>DHFR (dihydrofolate reductase)</td></tr>
+          <tr><td>Not a chemical group modification</td><td>Ubiquitin</td></tr>
+          <tr><td>Antibody-based column chromatography</td><td>Affinity chromatography</td></tr>
+          <tr><td>SDS-PAGE — gives negative charge</td><td>SDS</td></tr>
+          <tr><td>Isoelectric focusing separates by</td><td>Isoelectric point (pI)</td></tr>
+          <tr><td>Karyotype purpose</td><td>Chromosome family photo / detect aneuploidies</td></tr>
+          <tr><td>Telomere location</td><td>Chromosome end cap</td></tr>
+          <tr><td>Centromere role</td><td>Spindle attachment region</td></tr>
+          <tr><td>rRNA + proteins assembled where</td><td>Nucleolus</td></tr>
+          <tr><td>Histone not in core particle</td><td>H1</td></tr>
+          <tr><td>Compact, inactive chromatin</td><td>Heterochromatin</td></tr>
+          <tr><td>Okazaki fragment joining enzyme</td><td>DNA Ligase</td></tr>
+          <tr><td>Relieves overwinding ahead of fork</td><td>Topoisomerase</td></tr>
+          <tr><td>Loss of adenine or guanine base</td><td>Depurination</td></tr>
+          <tr><td>Flawless double-strand break repair</td><td>Homologous recombination</td></tr>
+          <tr><td>Thymine dimer repair pathway</td><td>Nucleotide excision repair (NER)</td></tr>
+          <tr><td>Parkinson's neurotransmitter deficit</td><td>Dopamine</td></tr>
+          <tr><td>Alzheimer's pathology proteins</td><td>Beta-amyloid plaques + tau tangles</td></tr>
+          <tr><td>MS mechanism</td><td>Autoimmune demyelination in CNS</td></tr>
+          <tr><td>Hepatitis C vaccine?</td><td>No vaccine; treatable with antivirals</td></tr>
+          <tr><td>Murphy's sign</td><td>RUQ pain on inhalation — cholecystitis</td></tr>
+          <tr><td>B9 vs B12 distinction</td><td>B9 = anemia, no nerve damage; B12 = anemia + neuropathy</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /section-12 -->
+
+</div><!-- /main -->
+
+<script>
+  // Toggle section collapse
+  function toggleSection(header) {
+    const section = header.parentElement;
+    section.classList.toggle('collapsed');
+  }
+
+  // Sidebar active link on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Search highlight
+  function doSearch(query) {
+    const main = document.getElementById('main');
+    // Remove existing marks
+    main.querySelectorAll('mark').forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+
+    if (!query || query.length < 2) return;
+
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(${escaped})`, 'gi');
+
+    walkTextNodes(main, node => {
+      const text = node.nodeValue;
+      if (!re.test(text)) return;
+      re.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.textContent = m[1];
+        frag.appendChild(mark);
+        last = re.lastIndex;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function walkTextNodes(node, fn) {
+    if (node.nodeType === 3) {
+      if (node.nodeValue.trim()) fn(node);
+    } else if (node.nodeType === 1 && !['SCRIPT','STYLE','INPUT'].includes(node.tagName)) {
+      Array.from(node.childNodes).forEach(c => walkTextNodes(c, fn));
+    }
+  }
+</script>
+
+</body>
+</html>
